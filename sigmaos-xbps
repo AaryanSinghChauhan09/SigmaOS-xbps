@@ -9,6 +9,12 @@
 #   sigmaos-xbps remove <package>    Remove a package
 #   sigmaos-xbps search <query>      Search for a package
 #   sigmaos-xbps update              Update system
+#   sigmaos-xbps info <package>      Show package info
+#   sigmaos-xbps list [query]        List installed packages
+#   sigmaos-xbps check [package]     Check system consistency
+#   sigmaos-xbps files <package>     List package files
+#   sigmaos-xbps clean               Clean package cache
+#   sigmaos-xbps autoremove          Remove unused dependencies
 #
 # Exit statuses: 0 success, 1 partial failure.
 set -uo pipefail
@@ -65,13 +71,57 @@ case "$ACTION" in
     xbps-install -Suy || { err "xbps-install update failed"; exit 1; }
     success "System updated"
     ;;
+  info)
+    if [[ $# -eq 0 ]]; then
+      err "Usage: sigmaos-xbps info <package>"
+      exit 1
+    fi
+    info "Package info: $*"
+    xbps-query -R "$@" || { err "Package not found: $*"; exit 1; }
+    ;;
+  list)
+    if [[ $# -eq 0 ]]; then
+      info "Listing installed packages"
+      xbps-query -l || warn "No packages found"
+    else
+      info "Listing packages matching: $*"
+      xbps-query -l "$@" || { err "No packages found matching: $*"; exit 1; }
+    fi
+    ;;
+  check)
+    if [[ $# -eq 0 ]]; then
+      info "Checking system consistency"
+      xbps-checkvers || warn "System check completed with warnings"
+    else
+      info "Checking package: $*"
+      xbps-query -R "$@" || { err "Package check failed: $*"; exit 1; }
+    fi
+    ;;
+  files)
+    if [[ $# -eq 0 ]]; then
+      err "Usage: sigmaos-xbps files <package>"
+      exit 1
+    fi
+    info "Files in package: $*"
+    xbps-query -Rf "$@" || { err "Package not found or no files: $*"; exit 1; }
+    ;;
+  clean)
+    info "Cleaning package cache"
+    xbps-remove -O || warn "xbps-remove -O failed"
+    success "Package cache cleaned"
+    ;;
+  autoremove)
+    info "Removing unused dependencies"
+    xbps-remove -o || { err "xbps-remove -o failed"; exit 1; }
+    success "Unused dependencies removed"
+    ;;
   help|--help|-h)
-    sed -n '2,15p' "$0"
+    sed -n '2,20p' "$0"
     exit 0
     ;;
   *)
     err "Unknown action: $ACTION"
-    sed -n '2,15p' "$0"
+    sed -n '2,20p' "$0"
     exit 1
     ;;
 esac

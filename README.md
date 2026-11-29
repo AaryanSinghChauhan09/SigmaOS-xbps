@@ -20,6 +20,24 @@ sigmaos-xbps search <query>
 
 # Update system
 sigmaos-xbps update
+
+# Show package info
+sigmaos-xbps info <package>
+
+# List installed packages
+sigmaos-xbps list [query]
+
+# Check system consistency
+sigmaos-xbps check [package]
+
+# List package files
+sigmaos-xbps files <package>
+
+# Clean package cache
+sigmaos-xbps clean
+
+# Remove unused dependencies
+sigmaos-xbps autoremove
 ```
 
 ## Component Metadata
