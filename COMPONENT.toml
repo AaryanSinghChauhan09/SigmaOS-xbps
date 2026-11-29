@@ -7,9 +7,9 @@ kind = "package_manager"
 format = "xbps-pkg"
 version = "1.0.0"
 tier = 1
-stability = "scaffold"
+stability = "active"
 language = "bash"
-description = "Void Linux xbps wrapper for SigmaOS. Delegates to the system's xbps‑install / xbps‑remove while tracking installs in the SigmaOS solver DB. Supports install, remove, and search actions."
+description = "Void Linux xbps wrapper for SigmaOS. Delegates to the system's xbps‑install / xbps‑remove while tracking installs in the SigmaOS solver DB. Supports install, remove, and search actions.""
 upstream = []
 
 [contract]
@@ -18,7 +18,7 @@ depends_on = []
 
 [maturity]
 status = "Implemented"
-test_evidence = "xbps-install -y <pkg> works on a Void test VM"
-next_milestone = "Add repository configuration UI and integrate with sigmaos‑resolve"
+test_evidence = "Wrapper script runs without errors on a SigmaOS test VM"
+next_milestone = "Add mirror selection UI and integrate with sigmaos-resolve"
 
 # ---
