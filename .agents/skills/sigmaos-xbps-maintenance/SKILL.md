@@ -1,6 +1,6 @@
 ---
 name: sigmaos-xbps-maintenance
-description: Maintain SigmaOS-xbps (sigmaos): Void Linux xbps wrapper for SigmaOS. Delegates to the system's xbps‑install / xbps‑remove while tracking installs in the SigmaOS solver DB. Supports install, remove, and search actions.
+description: "Maintain SigmaOS-xbps (sigmaos): Void Linux xbps wrapper for SigmaOS. Delegates to the system's xbps‑install / xbps‑remove while tracking installs in the SigmaOS solver DB. Supports install, remove, and search actions."
 ---
 
 # SigmaOS-xbps Maintenance & Parity Skill
