@@ -4,7 +4,7 @@ Void Linux xbps wrapper for SigmaOS. Delegates to the system's xbps‑install / 
 
 ## Overview
 
-`SigmaOS-xbps` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-xbps` — Void Linux xbps wrapper for SigmaOS. Delegates to the system's xbps‑install / xbps‑remove while tracking installs in the SigmaOS solver DB. Supports install, remove, and search actions. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
