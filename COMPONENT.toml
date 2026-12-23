@@ -8,6 +8,7 @@ kind = "package_manager"
 version = "1.0.0"
 format = "xbps-pkg"
 id = "sigmaos-xbps"
+language = "shell"
 license = "GPL-3.0-or-later"
 description = "Void Linux xbps wrapper for SigmaOS. Delegates to the system's xbps‑install / xbps‑remove while tracking installs in the SigmaOS solver DB. Supports install, remove, and search actions."
 
